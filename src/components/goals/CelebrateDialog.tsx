@@ -35,7 +35,12 @@ const PARTICLES = Array.from({ length: CONFETTI_COUNT }, (_, i) => ({
 
 export function CelebrateDialog({ goalTitle, targetAmount, onClose }: CelebrateDialogProps) {
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="celebrate-dialog-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    >
       {/* Confetti */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {PARTICLES.map((p) => (
@@ -58,7 +63,7 @@ export function CelebrateDialog({ goalTitle, targetAmount, onClose }: CelebrateD
         {/* Emojis */}
         <div className="text-6xl mb-4">🎉</div>
 
-        <h2 className="text-xl font-bold text-text mb-2">Goal Reached!</h2>
+        <h2 id="celebrate-dialog-title" className="text-xl font-bold text-text mb-2">Goal Reached!</h2>
         <p className="text-text-secondary text-sm mb-4">
           Congratulations! You&apos;ve reached your goal
         </p>

@@ -81,9 +81,14 @@ export function ContributeModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="contribute-modal-title"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm"
+    >
       <div className="w-full max-w-md" onClick={(e) => e.stopPropagation()}>
-        <Card className="p-6">
+        <Card className="p-6" id="contribute-modal-title">
           {done ? (
             <div className="flex flex-col items-center gap-4 py-6 text-center">
               <div className="text-5xl">🎉</div>
@@ -104,6 +109,7 @@ export function ContributeModal({
                 </div>
                 <button
                   onClick={onClose}
+                  aria-label="Close dialog"
                   className="text-muted hover:text-text transition-colors text-2xl leading-none"
                 >
                   ×

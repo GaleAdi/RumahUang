@@ -1,0 +1,295 @@
+@import "tailwindcss";
+
+/* ============================================================
+   DESIGN SYSTEM — Family Expense Tracker
+   Version 1.0
+
+   Reference: docs/DESIGN_SYSTEM.MD
+   ============================================================ */
+
+@layer base {
+  :root {
+    /* ---- Color Tokens ---- */
+
+    /* Primary — Brand, main actions, buttons */
+    --color-primary: #7c3aed;
+    --color-primary-hover: #6d28d9;
+    --color-primary-light: #a78bfa;
+
+    /* Secondary — Highlights, CTA, secondary actions */
+    --color-secondary: #f97316;
+    --color-secondary-hover: #ea580c;
+    --color-secondary-light: #fdba74;
+
+    /* Semantic colors */
+    --color-income: #10b981;      /* Income, success, positive trend */
+    --color-expense: #ef4444;     /* Expense, warning, negative trend */
+    --color-info: #0ea5e9;        /* Charts, tips, information */
+    --color-warning: #facc15;     /* Budget almost exceeded */
+
+    /* Background */
+    --color-background: #fffbeb;   /* App background — warm cream */
+    --color-surface: #ffffff;      /* Cards, dialogs, inputs */
+    --color-surface-hover: #f8fafc;
+
+    /* Neutral palette */
+    --color-text: #1e293b;         /* Primary text — slate-900 */
+    --color-text-secondary: #64748b; /* Secondary text — slate-600 */
+    --color-muted: #94a3b8;       /* Muted text — slate-400 */
+    --color-border: #e2e8f0;       /* Borders — slate-200 */
+    --color-disabled: #cbd5e1;     /* Disabled — slate-300 */
+
+    /* ---- Spacing (8pt Grid) ---- */
+    --spacing-0: 0;
+    --spacing-1: 0.25rem;  /* 4px */
+    --spacing-2: 0.5rem;   /* 8px */
+    --spacing-3: 0.75rem;  /* 12px */
+    --spacing-4: 1rem;     /* 16px */
+    --spacing-6: 1.5rem;   /* 24px */
+    --spacing-8: 2rem;     /* 32px */
+    --spacing-10: 2.5rem;  /* 40px */
+    --spacing-12: 3rem;    /* 48px */
+    --spacing-16: 4rem;    /* 64px */
+    --spacing-24: 6rem;    /* 96px */
+
+    /* ---- Border Radius ---- */
+    --radius-sm: 0.5rem;   /* 8px */
+    --radius-md: 0.75rem;  /* 12px — buttons, inputs */
+    --radius-lg: 1rem;     /* 16px — cards */
+    --radius-xl: 1.25rem;  /* 20px — dialogs */
+    --radius-full: 9999px; /* Pills, badges */
+
+    /* ---- Shadows ---- */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.07);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.08);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+
+    /* ---- Typography ---- */
+    --font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+    --font-body: "Inter", system-ui, sans-serif;
+    --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+    /* ---- Transitions ---- */
+    --transition-fast: 150ms ease;
+    --transition-base: 200ms ease;
+    --transition-slow: 250ms ease;
+  }
+}
+
+/* ============================================================
+   TAILWIND THEME — Tailwind v4 @theme directive
+   Maps CSS variables to Tailwind utilities
+   ============================================================ */
+
+@theme {
+  /* Colors */
+  --color-primary: var(--color-primary);
+  --color-primary-hover: var(--color-primary-hover);
+  --color-primary-light: var(--color-primary-light);
+
+  --color-secondary: var(--color-secondary);
+  --color-secondary-hover: var(--color-secondary-hover);
+  --color-secondary-light: var(--color-secondary-light);
+
+  --color-income: var(--color-income);
+  --color-expense: var(--color-expense);
+  --color-info: var(--color-info);
+  --color-warning: var(--color-warning);
+
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-hover: var(--color-surface-hover);
+
+  --color-text: var(--color-text);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-muted: var(--color-muted);
+  --color-border: var(--color-border);
+  --color-disabled: var(--color-disabled);
+
+  /* Border radius */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+  --radius-full: var(--radius-full);
+
+  /* Shadows */
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --shadow-lg: var(--shadow-lg);
+  --shadow-xl: var(--shadow-xl);
+
+  /* Font families */
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+
+  /* Font sizes — from DESIGN_SYSTEM.MD typography scale */
+  --text-hero: 3rem;      /* 48px */
+  --text-page-title: 2rem; /* 32px */
+  --text-section-title: 1.5rem; /* 24px */
+  --text-card-title: 1.25rem; /* 20px */
+  --text-body: 1rem;      /* 16px */
+  --text-caption: 0.875rem; /* 14px */
+  --text-small: 0.75rem;  /* 12px */
+
+  /* Spacing aliases */
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-10: 2.5rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-24: 6rem;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--color-text);
+  }
+
+  /* Money / numbers — tabular figures for alignment */
+  .tabular-nums,
+  [data-format="currency"],
+  [data-format="number"] {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--color-muted);
+  }
+
+  /* Text selection */
+  ::selection {
+    background-color: var(--color-primary-light);
+    color: var(--color-text);
+  }
+
+  /* Focus visible — accessible focus ring */
+  :focus-visible {
+    outline: 2px solid var(--color-primary);
+    outline-offset: 2px;
+  }
+
+  /* Minimum touch target */
+  button,
+  a,
+  [role="button"],
+  input,
+  select,
+  textarea {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ============================================================
+   UTILITY CLASSES
+   ============================================================ */
+
+@layer utilities {
+  /* Screen reader only */
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+  }
+
+  /* Safe area insets for mobile */
+  .safe-top { padding-top: env(safe-area-inset-top); }
+  .safe-bottom { padding-bottom: env(safe-area-inset-bottom); }
+
+  /* Card base */
+  .card {
+    background-color: var(--color-surface);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    border: 1px solid var(--color-border);
+  }
+
+  /* Glass card effect */
+  .card-glass {
+    background-color: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(8px);
+    border-radius: var(--radius-lg);
+    border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+  }
+
+  /* Badge base */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    border-radius: var(--radius-full);
+    padding: 0.125rem 0.625rem;
+    font-size: var(--text-small);
+    font-weight: 600;
+    line-height: 1.5;
+  }
+
+  /* Gradient backgrounds */
+  .gradient-primary {
+    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  }
+
+  .gradient-income {
+    background: linear-gradient(135deg, var(--color-income), var(--color-info));
+  }
+
+  .gradient-expense {
+    background: linear-gradient(135deg, var(--color-expense), var(--color-warning));
+  }
+}
